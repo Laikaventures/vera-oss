@@ -1,0 +1,36 @@
+<!-- @dsCard group="Brand" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--surface);color:var(--fg1);font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+  .ic{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .ic .b{width:44px;height:44px;border-radius:var(--radius-md);background:var(--stone-50);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--stone-700)}
+  .ic.brand .b{background:var(--primary-soft);border-color:transparent;color:var(--terracotta-700)}
+  .ic span{font:500 10px/1 var(--font-sans);color:var(--fg4)}
+  .ic svg{width:21px;height:21px}
+  .note{font:500 12.5px/1.5 var(--font-sans);color:var(--fg3);margin-top:16px}
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script></head>
+<body>
+  <div class="grid">
+    <div class="ic brand"><div class="b"><i data-lucide="wrench"></i></div><span>avaria</span></div>
+    <div class="ic"><div class="b"><i data-lucide="mail"></i></div><span>email</span></div>
+    <div class="ic"><div class="b"><i data-lucide="message-circle"></i></div><span>whatsapp</span></div>
+    <div class="ic"><div class="b"><i data-lucide="bell"></i></div><span>alertas</span></div>
+    <div class="ic"><div class="b"><i data-lucide="building-2"></i></div><span>prédio</span></div>
+    <div class="ic"><div class="b"><i data-lucide="check-check"></i></div><span>resolvido</span></div>
+    <div class="ic"><div class="b"><i data-lucide="clock"></i></div><span>follow-up</span></div>
+    <div class="ic"><div class="b"><i data-lucide="camera"></i></div><span>foto</span></div>
+    <div class="ic"><div class="b"><i data-lucide="map-pin"></i></div><span>local</span></div>
+    <div class="ic"><div class="b"><i data-lucide="users"></i></div><span>condóminos</span></div>
+    <div class="ic"><div class="b"><i data-lucide="send"></i></div><span>enviar</span></div>
+    <div class="ic"><div class="b"><i data-lucide="shield-check"></i></div><span>gestão</span></div>
+    <div class="ic"><div class="b"><i data-lucide="plus"></i></div><span>novo</span></div>
+    <div class="ic"><div class="b"><i data-lucide="paperclip"></i></div><span>anexo</span></div>
+    <div class="ic"><div class="b"><i data-lucide="chevron-right"></i></div><span>nav</span></div>
+    <div class="ic"><div class="b"><i data-lucide="settings"></i></div><span>definições</span></div>
+  </div>
+  <p class="note">Lucide · traço 2px · pontas arredondadas — combina com os cantos suaves da Vera. Carregado via CDN.</p>
+  <script>lucide.createIcons();</script>
+</body></html>

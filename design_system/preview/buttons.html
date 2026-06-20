@@ -1,0 +1,44 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--surface);color:var(--fg1);font-family:var(--font-sans)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-sans);border-radius:var(--radius-md);
+       padding:11px 18px;border:1px solid transparent;cursor:pointer;transition:all var(--dur) var(--ease-out)}
+  .primary{background:var(--primary);color:#fff;box-shadow:var(--shadow-xs)}
+  .primary:hover{background:var(--primary-hover)}
+  .secondary{background:var(--surface);color:var(--fg1);border-color:var(--border-strong);box-shadow:var(--shadow-xs)}
+  .secondary:hover{background:var(--stone-50);border-color:var(--stone-400)}
+  .ghost{background:transparent;color:var(--fg1)}
+  .ghost:hover{background:var(--stone-100)}
+  .soft{background:var(--primary-soft);color:var(--terracotta-700)}
+  .soft:hover{background:var(--terracotta-200)}
+  .danger{background:var(--danger);color:#fff}
+  .press{background:var(--primary-press);color:#fff;transform:scale(.97)}
+  .sm{padding:8px 13px;font-size:13px;border-radius:var(--radius-sm)}
+  .lg{padding:14px 24px;font-size:15px}
+  .ico{width:16px;height:16px}
+  .lab{font:600 11px/1 var(--font-mono);color:var(--fg4);width:64px}
+  .line{display:flex;gap:10px;align-items:center;margin-bottom:11px}
+</style></head>
+<body>
+  <div class="row">
+    <button class="btn primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Reportar avaria</button>
+    <button class="btn secondary">Ver detalhes</button>
+    <button class="btn soft">Reenviar</button>
+    <button class="btn ghost">Cancelar</button>
+    <button class="btn danger">Fechar pedido</button>
+  </div>
+  <div class="line"><span class="lab">sizes</span>
+    <button class="btn primary sm">Pequeno</button>
+    <button class="btn primary">Médio</button>
+    <button class="btn primary lg">Grande</button>
+  </div>
+  <div class="line"><span class="lab">states</span>
+    <button class="btn primary">Normal</button>
+    <button class="btn primary" style="background:var(--primary-hover)">Hover</button>
+    <button class="btn press">Press</button>
+    <button class="btn primary" style="opacity:.45;cursor:not-allowed">Desativado</button>
+  </div>
+</body></html>

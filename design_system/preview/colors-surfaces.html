@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--background);font-family:var(--font-sans);color:var(--fg1)}
+  .row{display:flex;gap:12px}
+  .tile{flex:1;height:96px;border-radius:var(--radius-md);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;border:1px solid var(--border)}
+  .tile b{font:600 13px/1.2 var(--font-sans)}
+  .tile span{font:500 11px/1.4 var(--font-mono);color:var(--fg3)}
+  .nest{margin-top:12px;background:var(--surface-sunken);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;gap:12px;align-items:center}
+  .nest .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:12px 14px;font:600 13px/1 var(--font-sans)}
+  .nest small{font:500 12px/1.4 var(--font-sans);color:var(--fg3)}
+</style></head>
+<body>
+  <div class="row">
+    <div class="tile" style="background:var(--background)"><b>background</b><span>stone-50</span></div>
+    <div class="tile" style="background:var(--surface)"><b>surface</b><span>#fff</span></div>
+    <div class="tile" style="background:var(--surface-sunken)"><b>sunken</b><span>stone-100</span></div>
+  </div>
+  <div class="nest">
+    <div class="card">Cartão sobre fundo afundado</div>
+    <small>--surface-sunken envolve --surface elevado<br>com --border stone-200 e --shadow-sm</small>
+  </div>
+</body></html>

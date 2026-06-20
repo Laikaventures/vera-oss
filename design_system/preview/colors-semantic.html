@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--surface);font-family:var(--font-sans);color:var(--fg1)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .item{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+  .solid{height:44px;display:flex;align-items:center;padding:0 12px;color:#fff;font:600 13px/1 var(--font-sans)}
+  .soft{height:38px;display:flex;align-items:center;padding:0 12px;font:600 12px/1 var(--font-sans)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--radius-full);font:600 12px/1 var(--font-sans)}
+  .pdot{width:7px;height:7px;border-radius:50%}
+  .pills{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+</style></head>
+<body>
+  <div class="grid">
+    <div class="item"><div class="solid" style="background:var(--success)">Resolvido</div><div class="soft" style="background:var(--success-soft);color:var(--success)">soft</div></div>
+    <div class="item"><div class="solid" style="background:var(--warning)">Atenção</div><div class="soft" style="background:var(--warning-soft);color:#8a5e10">soft</div></div>
+    <div class="item"><div class="solid" style="background:var(--danger)">Urgente</div><div class="soft" style="background:var(--danger-soft);color:var(--danger)">soft</div></div>
+    <div class="item"><div class="solid" style="background:var(--info)">Info</div><div class="soft" style="background:var(--info-soft);color:var(--info)">soft</div></div>
+  </div>
+  <div class="pills">
+    <span class="pill" style="background:var(--success-soft);color:var(--success)"><span class="pdot" style="background:var(--success)"></span>Resolvido</span>
+    <span class="pill" style="background:var(--warning-soft);color:#8a5e10"><span class="pdot" style="background:var(--warning)"></span>Em curso</span>
+    <span class="pill" style="background:var(--danger-soft);color:var(--danger)"><span class="pdot" style="background:var(--danger)"></span>Urgente</span>
+    <span class="pill" style="background:var(--info-soft);color:var(--info)"><span class="pdot" style="background:var(--info)"></span>Enviado</span>
+  </div>
+</body></html>

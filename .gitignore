@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage/
+
+# Uploaded files (runtime + test artifacts); keep the directory
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep

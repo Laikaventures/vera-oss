@@ -1,0 +1,21 @@
+<!-- @dsCard group="Spacing" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:26px 22px;background:var(--surface-sunken);color:var(--fg1);font-family:var(--font-sans)}
+  .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .item{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .box{width:96px;height:64px;background:var(--surface);border-radius:var(--radius-lg)}
+  .lab{font:600 11px/1.2 var(--font-mono);color:var(--fg2);text-align:center}
+  .lab span{display:block;color:var(--fg4);font-weight:500}
+</style></head>
+<body>
+  <div class="row">
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-xs)"></div><div class="lab">xs</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-sm)"></div><div class="lab">sm</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-md)"></div><div class="lab">md</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-lg)"></div><div class="lab">lg</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-xl)"></div><div class="lab">xl</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-focus);background:var(--surface)"></div><div class="lab">focus<span>ring</span></div></div>
+  </div>
+</body></html>

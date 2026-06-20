@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--surface);color:var(--fg1);font-family:var(--font-sans)}
+  .sec{font:var(--text-overline);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--fg4);margin:0 0 9px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-full);font:600 12.5px/1 var(--font-sans)}
+  .dot{width:7px;height:7px;border-radius:50%}
+  .tri{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:var(--radius-sm);font:600 12px/1 var(--font-sans)}
+</style></head>
+<body>
+  <p class="sec">Ciclo de vida do pedido</p>
+  <div class="row">
+    <span class="pill" style="background:var(--stone-100);color:var(--stone-600)"><span class="dot" style="background:var(--stone-400)"></span>Rascunho</span>
+    <span class="pill" style="background:var(--info-soft);color:var(--info)"><span class="dot" style="background:var(--info)"></span>Email enviado</span>
+    <span class="pill" style="background:var(--slate-50);color:var(--info)"><span class="dot" style="background:var(--info)"></span>Entregue</span>
+    <span class="pill" style="background:var(--warning-soft);color:#8a5e10"><span class="dot" style="background:var(--warning)"></span>Em curso</span>
+    <span class="pill" style="background:var(--primary-soft);color:var(--terracotta-700)"><span class="dot" style="background:var(--primary)"></span>Follow-up</span>
+    <span class="pill" style="background:var(--success-soft);color:var(--success)"><span class="dot" style="background:var(--success)"></span>Resolvido</span>
+  </div>
+  <p class="sec">Prioridade</p>
+  <div class="row">
+    <span class="tri" style="background:var(--danger-soft);color:var(--danger)">● Urgente</span>
+    <span class="tri" style="background:var(--warning-soft);color:#8a5e10">● Normal</span>
+    <span class="tri" style="background:var(--stone-100);color:var(--stone-600)">● Baixa</span>
+    <span class="tri" style="background:var(--surface);border:1px solid var(--border);color:var(--fg2)">3 condóminos afetados</span>
+  </div>
+</body></html>

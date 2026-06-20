@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: API E2E tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: vera_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TEST_DB_HOST: 127.0.0.1
+      TEST_DB_PORT: 5432
+      TEST_DB_USERNAME: postgres
+      TEST_DB_PASSWORD: postgres
+      TEST_DB_NAME: vera_test
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+
+      - name: Install API dependencies
+        working-directory: apps/api
+        run: npm ci
+
+      - name: Build API (type-check)
+        working-directory: apps/api
+        run: npm run build
+
+      - name: Run E2E tests
+        working-directory: apps/api
+        run: npm run test:e2e
+
+  deploy:
+    name: Deploy to DigitalOcean
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # The `secrets` context is not allowed in `if:`, so map it into `env`
+    # (which is) and gate on that. Keeps the workflow green until the token is
+    # added; once it is (and DO auto-deploy is off), pushes deploy only on green.
+    env:
+      DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+    steps:
+      - name: Install doctl
+        if: ${{ env.DO_TOKEN != '' }}
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ env.DO_TOKEN }}
+
+      - name: Trigger deployment (tests passed)
+        if: ${{ env.DO_TOKEN != '' }}
+        run: doctl apps create-deployment ${{ secrets.DO_APP_ID }} --wait
+
+      - name: Deploy gating not yet active
+        if: ${{ env.DO_TOKEN == '' }}
+        run: |
+          echo "Tests passed. Skipping deploy: DIGITALOCEAN_ACCESS_TOKEN secret is not set."
+          echo "Add the secret and set the DO app's deploy_on_push to false to activate test-gated deploys."

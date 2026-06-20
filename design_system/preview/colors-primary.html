@@ -1,0 +1,32 @@
+<!-- @dsCard group="Colors" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--surface);font-family:var(--font-sans);color:var(--fg1)}
+  .scale{display:grid;grid-template-columns:repeat(10,1fr);gap:0;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .sw{height:78px;display:flex;align-items:flex-end;padding:7px 6px}
+  .sw span{font:600 10px/1.2 var(--font-mono);letter-spacing:-.02em}
+  .row2{display:flex;gap:14px;margin-top:14px;align-items:center}
+  .chip{display:flex;align-items:center;gap:8px;font:500 12.5px/1 var(--font-sans);color:var(--fg2)}
+  .dot{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+</style></head>
+<body>
+  <div class="scale">
+    <div class="sw" style="background:var(--terracotta-50)"><span style="color:#99401f">50</span></div>
+    <div class="sw" style="background:var(--terracotta-100)"><span style="color:#99401f">100</span></div>
+    <div class="sw" style="background:var(--terracotta-200)"><span style="color:#99401f">200</span></div>
+    <div class="sw" style="background:var(--terracotta-300)"><span style="color:#6f3019">300</span></div>
+    <div class="sw" style="background:var(--terracotta-400)"><span style="color:#fff">400</span></div>
+    <div class="sw" style="background:var(--terracotta-500)"><span style="color:#fff">500</span></div>
+    <div class="sw" style="background:var(--terracotta-600)"><span style="color:#fff">600</span></div>
+    <div class="sw" style="background:var(--terracotta-700)"><span style="color:#fff">700</span></div>
+    <div class="sw" style="background:var(--terracotta-800)"><span style="color:#fff">800</span></div>
+    <div class="sw" style="background:var(--terracotta-900)"><span style="color:#fff">900</span></div>
+  </div>
+  <div class="row2">
+    <div class="chip"><span class="dot" style="background:var(--primary)"></span>--primary&nbsp;<b style="color:var(--fg3);font-weight:500">500</b></div>
+    <div class="chip"><span class="dot" style="background:var(--primary-hover)"></span>hover&nbsp;<b style="color:var(--fg3);font-weight:500">600</b></div>
+    <div class="chip"><span class="dot" style="background:var(--primary-press)"></span>press&nbsp;<b style="color:var(--fg3);font-weight:500">700</b></div>
+    <div class="chip"><span class="dot" style="background:var(--primary-soft)"></span>soft&nbsp;<b style="color:var(--fg3);font-weight:500">100</b></div>
+  </div>
+</body></html>

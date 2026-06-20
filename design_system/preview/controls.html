@@ -1,0 +1,37 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--surface);color:var(--fg1);font-family:var(--font-sans)}
+  .row{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .item{display:flex;align-items:center;gap:9px;font:500 13.5px/1 var(--font-sans);color:var(--fg2)}
+  .tog{width:42px;height:24px;border-radius:var(--radius-full);background:var(--primary);position:relative;transition:.2s}
+  .tog.off{background:var(--stone-300)}
+  .knob{position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:.2s}
+  .tog.off .knob{left:3px}
+  .chk{width:20px;height:20px;border-radius:6px;background:var(--primary);display:flex;align-items:center;justify-content:center}
+  .chk.empty{background:var(--surface);border:1.5px solid var(--input-border)}
+  .chk svg{width:13px;height:13px;color:#fff}
+  .rad{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--primary);display:flex;align-items:center;justify-content:center}
+  .rad::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
+  .seg{display:inline-flex;background:var(--stone-100);border-radius:var(--radius-md);padding:3px}
+  .seg button{border:none;background:transparent;font:600 13px/1 var(--font-sans);color:var(--fg3);padding:8px 14px;border-radius:var(--radius-sm);cursor:pointer}
+  .seg button.on{background:var(--surface);color:var(--fg1);box-shadow:var(--shadow-xs)}
+  .avs{display:flex}
+  .avs .a{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--font-sans);color:#fff}
+</style></head>
+<body>
+  <div class="row">
+    <div class="item"><span class="tog"><span class="knob"></span></span>Notificar por WhatsApp</div>
+    <div class="item"><span class="tog off"><span class="knob"></span></span>Por email</div>
+  </div>
+  <div class="row">
+    <div class="item"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Urgente</div>
+    <div class="item"><span class="chk empty"></span>Anexar foto</div>
+    <div class="item"><span class="rad"></span>Sou representante</div>
+  </div>
+  <div class="row">
+    <div class="seg"><button class="on">Os meus</button><button>Do prédio</button><button>Resolvidos</button></div>
+    <div class="avs"><span class="a" style="background:var(--terracotta-400)">MS</span><span class="a" style="background:var(--sage-500)">JP</span><span class="a" style="background:var(--slate-500)">AR</span><span class="a" style="background:var(--stone-300);color:var(--stone-600)">+4</span></div>
+  </div>
+</body></html>

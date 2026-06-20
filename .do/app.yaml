@@ -1,0 +1,84 @@
+# Example DigitalOcean App Platform spec for self-hosting Vera.
+# Secrets are NOT stored here — set CLERK_SECRET_KEY, RESEND_API_KEY,
+# RESEND_WEBHOOK_SECRET, GEMINI_API_KEY, DEEPSEEK_API_KEY, TWILIO_AUTH_TOKEN,
+# STRIPE_* as encrypted env vars in the DO console (or your platform of choice).
+name: vera
+region: fra
+databases:
+  - engine: PG
+    name: vera-db
+    num_nodes: 1
+    size: db-s-dev-database
+    version: "17"
+
+services:
+  - name: api
+    github:
+      repo: your-org/vera
+      branch: main
+      deploy_on_push: true
+    source_dir: apps/api
+    build_command: npm install && npm run build
+    run_command: node dist/main.js
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    http_port: 3000
+    routes:
+      - path: /api
+      - path: /uploads
+    envs:
+      - key: DB_HOST
+        scope: RUN_TIME
+        value: ${vera-db.HOSTNAME}
+      - key: DB_PORT
+        scope: RUN_TIME
+        value: ${vera-db.PORT}
+      - key: DB_USERNAME
+        scope: RUN_TIME
+        value: ${vera-db.USERNAME}
+      - key: DB_PASSWORD
+        scope: RUN_TIME
+        value: ${vera-db.PASSWORD}
+      - key: DB_NAME
+        scope: RUN_TIME
+        value: ${vera-db.DATABASE}
+      - key: DB_SSL
+        scope: RUN_TIME
+        value: "true"
+      - key: NODE_ENV
+        scope: RUN_TIME
+        value: production
+      - key: RESEND_FROM_EMAIL
+        scope: RUN_TIME
+        value: vera@example.com
+      - key: TWILIO_WHATSAPP_NUMBER
+        scope: RUN_TIME
+        value: "+14155238886"
+      # Set as encrypted secrets in the DO console (not committed):
+      #   CLERK_SECRET_KEY, RESEND_API_KEY, RESEND_WEBHOOK_SECRET,
+      #   GEMINI_API_KEY, DEEPSEEK_API_KEY, TWILIO_ACCOUNT_SID,
+      #   TWILIO_AUTH_TOKEN, TWILIO_WHATSAPP_WEBHOOK_URL,
+      #   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
+      #   STRIPE_PRICE_MONTHLY, STRIPE_PRICE_YEARLY, STRIPE_PRICE_LIFETIME
+
+static_sites:
+  - name: web
+    github:
+      repo: your-org/vera
+      branch: main
+      deploy_on_push: true
+    source_dir: apps/web
+    build_command: npm install && npm run build
+    output_dir: dist
+    environment_slug: node-js
+    routes:
+      - path: /
+    envs:
+      - key: VITE_CLERK_PUBLISHABLE_KEY
+        scope: BUILD_TIME
+        value: pk_test_your_clerk_publishable_key
+      - key: VITE_API_URL
+        scope: BUILD_TIME
+        value: ${APP_URL}/api/v1
+    catchall_document: index.html
