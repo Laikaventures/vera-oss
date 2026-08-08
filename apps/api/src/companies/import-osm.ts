@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { ManagementCompany } from './entities/management-company.entity';
+import { getSslConfig } from '../config/database.config';
 
 /**
  * Seed management companies from OpenStreetMap (office=property_management in
@@ -50,7 +51,7 @@ async function main() {
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    ssl: getSslConfig(),
     entities: [ManagementCompany],
     synchronize: false,
   });
