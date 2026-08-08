@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { getSslConfig } from './config/database.config';
 
 export async function initDatabase() {
   const ds = new DataSource({
@@ -8,7 +9,7 @@ export async function initDatabase() {
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    ssl: getSslConfig(),
   });
 
   await ds.initialize();

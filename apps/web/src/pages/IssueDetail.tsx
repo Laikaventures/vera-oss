@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api';
+import DOMPurify from 'dompurify';
 
 interface Email {
   id: string;
@@ -72,7 +73,7 @@ const urgencyColors: Record<string, string> = {
 
 function htmlToPlainText(html: string): string {
   const div = document.createElement('div');
-  div.innerHTML = html;
+  div.innerHTML = DOMPurify.sanitize(html);
   return div.innerText;
 }
 
@@ -415,7 +416,7 @@ export default function IssueDetail() {
                 ) : (
                   <div
                     className="email-preview mt-3 rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-800"
-                    dangerouslySetInnerHTML={{ __html: email.bodyHtml }}
+                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(email.bodyHtml) }}
                   />
                 )}
 

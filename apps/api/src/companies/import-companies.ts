@@ -3,6 +3,7 @@ import { readFileSync } from 'fs';
 import { DataSource } from 'typeorm';
 import { ManagementCompany } from './entities/management-company.entity';
 import { parseCompaniesCsv, csvHasNameColumn } from './csv';
+import { getSslConfig } from '../config/database.config';
 
 /**
  * Bulk-import condominium management companies from a CSV — e.g. a licensed
@@ -41,7 +42,7 @@ async function main() {
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    ssl: getSslConfig(),
     entities: [ManagementCompany],
     synchronize: false,
   });

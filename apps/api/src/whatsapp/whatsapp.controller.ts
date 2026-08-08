@@ -320,7 +320,9 @@ export class WhatsappController {
   ): void {
     if (process.env.NODE_ENV === 'test') return;
     const token = this.whatsappService.getAuthToken();
-    if (!token) return;
+    if (!token) {
+      throw new ForbiddenException('Webhook Twilio não configurado — defina TWILIO_AUTH_TOKEN');
+    }
 
     const url =
       process.env.TWILIO_WHATSAPP_WEBHOOK_URL ||
